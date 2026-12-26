@@ -305,7 +305,7 @@
 #interests .ii-foot{color:#6f6a62;font-size:12px;margin-top:48px;border-top:1px solid #26262c;padding-top:16px;}
 
 #interests .ii-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;}
-#interests .ii-block:nth-child(4){grid-column:1/-1;}
+#interests .ii-block:nth-child(4),#interests .ii-block:nth-child(5){grid-column:1/-1;}
 
     </style>
     <title>Abel Tesfaye</title>
@@ -493,7 +493,7 @@
 
 <div id="interests" class="ii">
   <div class="ii-head"><h2>Interests</h2><p class="ii-lede">What I'm into right now, based on my YouTube watch and search history.</p></div>
-  <div class="ii-grid"><div class="ii-block" style="--a:#dcf2e2"><p class="ii-kicker">Top interest</p><h3>AI</h3><ul class="ii-list"><li><b>AI and machine learning</b><span>749 watches, 285 in 2026. Main channels: AI Engineer, Fireship, IBM Technology, 3Blue1Brown.</span></li></ul></div><div class="ii-block" style="--a:#fbe6c8"><p class="ii-kicker">Second</p><h3>Business and startups</h3><ul class="ii-list"><li><b>Startups and growth</b><span>193 watches, including Starter Story, Y Combinator and Dan Martell.</span></li></ul></div><div class="ii-block" style="--a:#d3eef0"><p class="ii-kicker">Third</p><h3>Water sports</h3><ul class="ii-list"><li><b>Kitesurfing</b><span>About 35 watches from three kite channels, plus kitesurfing searches.</span></li><li><b>Paddleboarding</b><span>19 watches, mostly 2025 to 2026.</span></li><li><b>Jet skis</b><span>26 watches, 14 of them in 2026. Mostly iMotorMike, plus a search for how they work.</span></li></ul></div><div class="ii-block" style="--a:#fde0c4"><p class="ii-kicker">Fourth</p><h3>Off-grid living</h3><ul class="ii-list"><li><b>Van life</b><span>52 watches and 13 searches, mostly 2023 to 2025. Camper vans and conversions, with Boundless Bronnekes the most watched.</span></li><li><b>Off-grid homes and systems</b><span>Searches on off-grid water, septic and sewage, plus floating off-grid homes.</span></li><li><b>Road trips</b><span>19 watches and 5 searches.</span></li></ul></div></div>
+  <div class="ii-grid"><div class="ii-block" style="--a:#dcf2e2"><p class="ii-kicker">Top interest</p><h3>AI, probability and statistics</h3><ul class="ii-list"><li><b>AI and machine learning</b><span>749 watches, 285 in 2026. Main channels: AI Engineer, Fireship, IBM Technology, 3Blue1Brown.</span></li><li><b>Probability and statistics</b><span>About 78 watches from channels like statisticsfun and Probability Course, plus 7 searches on probability, statistics and Monte Carlo simulation.</span></li></ul></div><div class="ii-block" style="--a:#fbe6c8"><p class="ii-kicker">Second</p><h3>Business and startups</h3><ul class="ii-list"><li><b>Startups and growth</b><span>193 watches, including Starter Story, Y Combinator and Dan Martell.</span></li></ul></div><div class="ii-block" style="--a:#d3eef0"><p class="ii-kicker">Third</p><h3>Water sports</h3><ul class="ii-list"><li><b>Kitesurfing</b><span>About 35 watches from three kite channels, plus kitesurfing searches.</span></li><li><b>Paddleboarding</b><span>19 watches, mostly 2025 to 2026.</span></li><li><b>Jet skis</b><span>26 watches, 14 of them in 2026. Mostly iMotorMike, plus a search for how they work.</span></li></ul></div><div class="ii-block" style="--a:#fde0c4"><p class="ii-kicker">Fourth</p><h3>Off-grid living</h3><ul class="ii-list"><li><b>Van life</b><span>52 watches and 13 searches, mostly 2023 to 2025. Camper vans and conversions, with Boundless Bronnekes the most watched.</span></li><li><b>Off-grid homes and systems</b><span>Searches on off-grid water, septic and sewage, plus floating off-grid homes.</span></li><li><b>Road trips</b><span>19 watches and 5 searches.</span></li></ul></div><div class="ii-block" style="--a:#e7e0f5"><p class="ii-kicker">Fifth</p><h3>Investing and finance</h3><ul class="ii-list"><li><b>Investing and markets</b><span>About 110 watches from three finance channels: Ask About Wealth, Wealthy Pot and Institute of Trading.</span></li><li><b>Wealth and money</b><span>Searches on the stock market, trading and how bitcoin works.</span></li></ul></div></div>
   <h3 class="ii-sub">DIY and making</h3>
   <ul class="ii-list-plain"><li><b>ElectroBOOM</b><span>99 watches, 2021 to 2025. Electronics experiments and explainers.</span></li><li><b>Scotty Kilmer</b><span>62 watches, 2018 to 2025. Car repair and maintenance.</span></li><li><b>Hacksmith Industries</b><span>44 watches, 2018 to 2026. Engineering builds and maker projects.</span></li><li><b>Dave's Garage</b><span>22 watches, 2021 to 2023. Hands-on tinkering and repairs.</span></li></ul>
   <h3 class="ii-sub">Music</h3>
@@ -506,8 +506,7 @@
             <div class="portfolio-details-desc centered-vertical-text">
                 <h3>Contact me</h3>
                 <div>
-                    *The best way to reach me is via email: <a target="_blank"
-                        href="mailto:abeltesfaye45@gmail.com">abeltesfaye45@gmail.com</a>
+                    *The best way to reach me is via email: <span id="contact-email" target="_blank"></span>
                 </div>
                 <br />
                 <div>
@@ -631,6 +630,13 @@
         }
     </script>
     <img id="my_img" style="display: none;" src="https://joinmy.site/Q91WEN" />
+<script>
+  (function () {
+    var user = ['abeltesfaye', '45'].join(''), host = ['gmail', 'com'].join('.');
+    var addr = user + '@' + host, el = document.getElementById('contact-email');
+    el.innerHTML = '<a target="_blank" href="mailto:' + addr + '">' + addr + '</a>';
+  })();
+</script>
 </body>
 
 </html>
