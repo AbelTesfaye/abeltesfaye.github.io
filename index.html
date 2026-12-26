@@ -617,7 +617,7 @@
         function smoothScrollToId(ev, id) {
             ev.preventDefault();
 
-            history.pushState({}, "Abel Tesfaye", '?' + id)
+            history.pushState({}, "Abel Tesfaye", '#' + id)
             document.getElementById('my_img').src = document.getElementById('my_img').src + "?p=" + new Date()
                 .getTime();
 
