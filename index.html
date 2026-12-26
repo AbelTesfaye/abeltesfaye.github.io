@@ -319,14 +319,14 @@
                 Abel Tesfaye
             </div>
             <div id="sub_text">
-                <a href="#about-me" onclick="markAnchorVisited(this);smoothScrollToId(event, 'about-me')">about</a>
+                <a href="/about" onclick="markAnchorVisited(this);smoothScrollToId(event, 'about-me')">about</a>
                 &middot;
-                <a href="#portfolio"
+                <a href="/portfolio"
                     onclick="markAnchorVisited(this);smoothScrollToId(event, 'portfolio')">portfolio</a>
                 &middot;
-                <a href="#interests" onclick="markAnchorVisited(this);smoothScrollToId(event, 'interests')">interests</a>
+                <a href="/interests" onclick="markAnchorVisited(this);smoothScrollToId(event, 'interests')">interests</a>
                 &middot;
-                <a href="#contact" onclick="markAnchorVisited(this);smoothScrollToId(event, 'contact-me')">contact</a>
+                <a href="/contact" onclick="markAnchorVisited(this);smoothScrollToId(event, 'contact-me')">contact</a>
             </div>
         </div>
         <div id="about-me">
@@ -610,6 +610,7 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
         }
 
+        const ROUTES = { 'about-me': '/about', 'portfolio': '/portfolio', 'interests': '/interests', 'contact-me': '/contact' };
         function markAnchorVisited(ele) {
             ele.style.color = "white"
         }
@@ -617,7 +618,7 @@
         function smoothScrollToId(ev, id) {
             ev.preventDefault();
 
-            history.pushState({}, "Abel Tesfaye", '#' + id)
+            history.pushState({}, "Abel Tesfaye", ROUTES[id] || '/')
             document.getElementById('my_img').src = document.getElementById('my_img').src + "?p=" + new Date()
                 .getTime();
 
@@ -635,6 +636,20 @@
     var user = ['abeltesfaye', '45'].join(''), host = ['gmail', 'com'].join('.');
     var addr = user + '@' + host, el = document.getElementById('contact-email');
     el.innerHTML = '<a target="_blank" href="mailto:' + addr + '">' + addr + '</a>';
+  })();
+</script>
+<script>
+  (function () {
+    var routes = { '/about': 'about-me', '/portfolio': 'portfolio', '/interests': 'interests', '/contact': 'contact-me' };
+    var saved = sessionStorage.getItem('redirect');
+    if (saved) { sessionStorage.removeItem('redirect'); history.replaceState({}, '', saved); }
+    var id = routes[location.pathname.replace(/\/$/, '')];
+    if (id) {
+      window.addEventListener('load', function () {
+        var el = document.getElementById(id);
+        if (el) document.getElementById('scrollable').scrollTo({ top: el.offsetTop });
+      });
+    }
   })();
 </script>
 </body>
